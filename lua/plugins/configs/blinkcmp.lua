@@ -91,8 +91,9 @@ local source_priority = {
 M.fuzzy = {
     sorts = {
         function(a, b)
-            local a_priority = source_priority[a.source_id]
-            local b_priority = source_priority[b.source_id]
+            -- sources not listed (cmdline, omni, ...) would be nil and crash the comparison
+            local a_priority = source_priority[a.source_id] or 0
+            local b_priority = source_priority[b.source_id] or 0
             if a_priority ~= b_priority then return a_priority > b_priority end
         end,
         'score',
