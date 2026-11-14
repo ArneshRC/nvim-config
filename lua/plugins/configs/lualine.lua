@@ -1,7 +1,7 @@
 local M = {}
 
 M.options = {
-    theme = 'base16',
+    theme = 'material-hush',
     component_separators = ' '
 }
 
