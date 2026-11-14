@@ -98,7 +98,7 @@ map('n', '<leader>hr', "<cmd> Rest run <CR>")
 map('n', '<leader>ho', "<cmd> Rest open <CR>")
 
 -- NeoRunner integration
-map('n', '<F9>', '<cmd> FloatermNew --autoclose=0 --title=NeoRunner nr % <CR>')
+map('n', '<F9>', '<cmd> FloatermNew --title=NeoRunner nr % <CR>')
 
 -- Toggle terminal
 map('n', '<F4>', '<cmd> ToggleTerm name=terminal <CR>')
