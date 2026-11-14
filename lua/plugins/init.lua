@@ -1,8 +1,9 @@
 local plugins = {
     {
         -- Theme
-        'RRethy/nvim-base16',
-        event = { 'BufReadPre', 'BufNewFile' },
+        'ArneshRC/material-hush.nvim',
+        lazy = false,
+        priority = 1000,
         config = function()
             require 'plugins.configs.theme'
         end
