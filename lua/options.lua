@@ -68,7 +68,7 @@ opt.nrformats:append { "alpha" }
 vim.g.tex_flavor = "latex"
 
 -- Neovide-specific configuration
-if vim.g.neovide == true then
+require('utils').on_neovide(function()
     opt.guifont = 'JetBrains Mono:h11'
     vim.g.neovide_cursor_trail_size = 0.2
     vim.g.neovide_cursor_animation_length = 0.1
@@ -78,4 +78,6 @@ if vim.g.neovide == true then
     vim.g.neovide_refresh_rate = 60
     vim.g.neovide_remember_window_position = true
     vim.g.neovide_remember_window_size = false
-end
+    -- Closing neovide attached via --server quits nvim instead of prompting
+    vim.g.neovide_detach_on_quit = 'always_quit'
+end)

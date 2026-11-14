@@ -114,8 +114,8 @@ vim.keymap.set({'n', 'x', 'o'}, 's', '<Plug>(leap)')
 vim.keymap.set('n',             'S', '<Plug>(leap-from-window)')
 
 
-if vim.g.neovide == true then
+require('utils').on_neovide(function()
     map('n', '<C-S-d>', '<cmd> silent !zsh -c "dolphin \\\"%:p:h\\\" > /dev/null 2>&1 & disown" <CR> <CR>')
     map('n', '<C-Tab>', '<cmd> tabnext <CR>')
     map('n', '<C-S-Tab>', '<cmd> tabprevious <CR>')
-end
+end)
