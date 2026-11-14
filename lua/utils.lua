@@ -27,4 +27,20 @@ M.show_diagnostics_window = function()
     })
 end
 
+-- Runs fn when running under neovide. Also covers neovide attaching
+-- later to an nvim started in the terminal (neovide --server)
+M.on_neovide = function(fn)
+    if vim.g.neovide then
+        fn()
+        return
+    end
+    vim.api.nvim_create_autocmd('UIEnter', {
+        callback = function()
+            if not vim.g.neovide then return end
+            fn()
+            return true
+        end,
+    })
+end
+
 return M
