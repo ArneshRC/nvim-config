@@ -130,7 +130,7 @@ local plugins = {
                 require('scope').setup()
             end
         },
-        opts = require('plugins.configs.bufferline')
+        opts = function() return require('plugins.configs.bufferline') end
     },
     {
         -- Move lines with <A-j>/<A-k>

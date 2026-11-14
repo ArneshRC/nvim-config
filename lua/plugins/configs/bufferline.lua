@@ -1,6 +1,6 @@
 local M = {}
 
-local colors = require('plugins.configs.colors')
+local colors = require('material-hush.palette')[vim.o.background]
 local bl_colors = colors.bufferline
 
 M.options = {
