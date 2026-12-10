@@ -23,16 +23,6 @@ return {
     nvim_tree = {
         bg = '#efefee',
         picker_bg = '#dab1bd'
-    },
-
-    -- Bufferline colors
-    bufferline = {
-        bg = '#f5f5f4',
-        fg_primary = '#181818',
-        fg_secondary = '#8f8f8f',
-        accent = '#496d88',
-        tab_separator = '#d4d4d4',
-        close = '#99556b'
     }
 
 }

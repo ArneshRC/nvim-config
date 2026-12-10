@@ -22,10 +22,7 @@ map('n', 'j', 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true })
 map('n', 'k', 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true })
 
 -- Manage buffers and tabs
-map('n', '<Tab>', '<cmd> BufferLineCycleNext <CR>')
-map('n', '<S-Tab>', '<cmd> BufferLineCyclePrev <CR>')
-map('n', '<leader><Tab>', '<cmd> BufferLineMoveNext <CR>')
-map('n', '<leader><S-Tab>', '<cmd> BufferLineMovePrev <CR>')
+-- <Tab>/<S-Tab> buffer cycling is defined in the cybu.nvim spec
 map('n', '<leader>x', function () require('mini.bufremove').delete() end)
 map('n', '<leader>e', '<cmd> enew <CR>')
 map('n', '<leader>te', '<cmd> tabnew <CR>')

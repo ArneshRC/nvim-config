@@ -121,16 +121,33 @@ local plugins = {
         }
     },
     {
-        -- Buffer and tab visualization
-        'akinsho/bufferline.nvim',
-        event = 'BufEnter',
-        dependencies = {
-            "tiagovla/scope.nvim",
-            config = function()
-                require('scope').setup()
-            end
+        -- Transient buffer switcher popup when cycling with <Tab>/<S-Tab>
+        -- Fork with a fix for the popup shifting by a row between buffers with
+        -- and without a winbar; switch back to ghillb/cybu.nvim once upstream
+        'ArneshRC/cybu.nvim',
+        dependencies = { 'nvim-tree/nvim-web-devicons' },
+        keys = {
+            { '<Tab>', '<cmd> CybuNext <CR>', desc = 'Next buffer' },
+            { '<S-Tab>', '<cmd> CybuPrev <CR>', desc = 'Previous buffer' },
         },
-        opts = function() return require('plugins.configs.bufferline') end
+        opts = {
+            position = {
+                -- Fit all buffers on one page; a shorter last page would
+                -- shrink the popup and make it jump when re-centered
+                max_win_height = 20,
+            },
+            display_time = 750,
+            style = { path = 'tail', border = 'rounded' },
+            -- Keep the list in a fixed order and move the highlight
+            -- instead of rotating the list around the current buffer
+            behavior = { mode = { default = { view = 'paging' } } },
+        }
+    },
+    {
+        -- Scope buffers to tabs
+        'tiagovla/scope.nvim',
+        event = 'BufEnter',
+        opts = {}
     },
     {
         -- Move lines with <A-j>/<A-k>
